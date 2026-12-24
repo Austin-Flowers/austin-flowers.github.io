@@ -27,6 +27,32 @@
   ],
   "projects": [
     {
+      "id": "broadband-lakehouse",
+      "title": "Broadband lakehouse",
+      "group": "data-engineering",
+      "featured": true,
+      "image": "assets/projects/broadband-lakehouse.png",
+      "imageAlt": "US county map. Orange counties are behind the national average download speed and losing ground; blue ones are behind but catching up.",
+      "summary": "A PySpark and Delta Lake pipeline that turns 301 million speed-test rows into a map of the US counties falling behind on broadband: 297 of them, home to 44 million people.",
+      "details": "Bronze, silver and gold tables rebuild only the quarters whose source or rules changed, and a load that fails a check is rolled back. Tiles are placed in counties without a shuffle, checked against 182,121 towns. Each speed-up is measured, and so are the three that did not help.",
+      "tech": [
+        "PySpark",
+        "Delta Lake",
+        "Data quality",
+        "Python"
+      ],
+      "links": [
+        {
+          "label": "Explore the map",
+          "url": "https://austin-flowers.github.io/broadband-lakehouse/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/Austin-Flowers/broadband-lakehouse"
+        }
+      ]
+    },
+    {
       "id": "oracle-migration-lab",
       "title": "Oracle to PySpark migration lab",
       "group": "data-engineering",
