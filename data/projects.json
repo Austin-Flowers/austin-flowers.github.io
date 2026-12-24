@@ -1,25 +1,148 @@
 {
   "groups": [
-    { "id": "data-engineering", "title": "Data engineering" },
-    { "id": "dashboards", "title": "Dashboards" },
-    { "id": "open-source", "title": "Open source" },
-    { "id": "data-tools", "title": "Data tools" },
-    { "id": "ai-apps", "title": "AI apps" },
-    { "id": "web", "title": "Web" }
+    {
+      "id": "data-engineering",
+      "title": "Data engineering"
+    },
+    {
+      "id": "dashboards",
+      "title": "Dashboards"
+    },
+    {
+      "id": "open-source",
+      "title": "Open source"
+    },
+    {
+      "id": "data-tools",
+      "title": "Data tools"
+    },
+    {
+      "id": "ai-apps",
+      "title": "AI apps"
+    },
+    {
+      "id": "web",
+      "title": "Web"
+    }
   ],
-
   "projects": [
+    {
+      "id": "oracle-migration-lab",
+      "title": "Oracle to PySpark migration lab",
+      "group": "data-engineering",
+      "featured": true,
+      "image": "assets/projects/oracle-migration-lab.png",
+      "imageAlt": "Reconciliation report listing which columns differ between the Oracle tables and a careless Spark port",
+      "summary": "Rewrote a legacy Oracle PL/SQL package as a PySpark job and proved the two agree: no unexplained differences in 32 million fields. The careless port got 45% of ticket rows wrong.",
+      "details": "The package was written the old way on purpose: cursors, empty strings as nulls, dates with hidden times. A reconciliation tool compares every field and names the cause of each difference. On 1.5 million tickets Spark took 40 seconds against 188 for the original package; at 200,000 Oracle was still faster.",
+      "tech": [
+        "PySpark",
+        "Oracle",
+        "PL/SQL",
+        "Parquet",
+        "Python"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Austin-Flowers/oracle-migration-lab"
+        }
+      ]
+    },
+    {
+      "id": "sql-port-agent",
+      "title": "SQL porting agent",
+      "group": "ai-apps",
+      "featured": true,
+      "image": "assets/projects/sql-port-agent.png",
+      "imageAlt": "The run viewer: a query, the agent's first attempt, and the row that differed from Oracle",
+      "summary": "An agent that ports Oracle queries to Spark SQL and proves each answer by comparing rows. A 9B open model on one graphics card gets 91 to 92 of 105 right, and in four runs none of its 369 proven answers was wrong on hidden data.",
+      "details": "Three tools over MCP: look up dialect notes, run a query in Spark, compare rows with Oracle. An answer counts as proven only when the rows match, and every answer is graded again on data the agent never sees. The repository has every step of every run, and what each tool adds.",
+      "tech": [
+        "MCP",
+        "LLM agents",
+        "Evals",
+        "Spark SQL",
+        "Python"
+      ],
+      "links": [
+        {
+          "label": "Watch the runs",
+          "url": "https://austin-flowers.github.io/sql-port-agent/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/Austin-Flowers/sql-port-agent"
+        }
+      ]
+    },
+    {
+      "id": "fcc-complaints-elt",
+      "title": "FCC complaints pipeline",
+      "group": "data-engineering",
+      "featured": true,
+      "image": "assets/projects/fcc-complaints-elt.png",
+      "imageAlt": "Complaints per month by type, 2014 to 2026, with billing complaints rising steeply in July 2026",
+      "summary": "A daily pipeline that copies the FCC's 3.8 million consumer complaints into a warehouse, keeps up with later edits, and answers questions with tested dbt models.",
+      "details": "Airflow schedules it, Python extracts and loads, dbt transforms: 7 models, a type 2 history and 40 data tests. The same code targets DuckDB and Snowflake; the Snowflake half has run on an emulator, not in a real account. It found that phone billing complaints tripled within a year.",
+      "tech": [
+        "dbt",
+        "Airflow",
+        "DuckDB",
+        "Snowflake SQL",
+        "Python"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Austin-Flowers/fcc-complaints-elt"
+        },
+        {
+          "label": "dbt docs",
+          "url": "https://austin-flowers.github.io/fcc-complaints-elt/"
+        }
+      ]
+    },
+    {
+      "id": "oracle2spark",
+      "title": "Fine-tuned SQL translator",
+      "group": "ai-apps",
+      "featured": true,
+      "image": "assets/projects/oracle2spark.png",
+      "imageAlt": "Bar chart of right, silently wrong and refused translations for each translator",
+      "summary": "A 1.5-billion-parameter model fine-tuned to translate Oracle SQL to Spark SQL. It went from 26 to 77 of 105 test queries right, against 50 for the usual translation library.",
+      "details": "Answers are graded by running them: the rows have to equal what a real Oracle database returns. The 10,034 training pairs were checked the same way before use. Training took 23 minutes on one consumer graphics card. On 18 constructs left out of training it got 5 right, which shows how far it generalizes: not far.",
+      "tech": [
+        "LoRA",
+        "PyTorch",
+        "Oracle",
+        "Spark SQL",
+        "Evals"
+      ],
+      "links": [
+        {
+          "label": "Code and results",
+          "url": "https://github.com/Austin-Flowers/oracle2spark"
+        }
+      ]
+    },
     {
       "id": "openrazer-huntsman",
       "title": "OpenRazer keyboard support",
       "group": "open-source",
       "status": "merged",
-      "featured": true,
       "summary": "Added Linux support for the Razer Huntsman V3 HE Magnetic Tenkeyless 8KHz to OpenRazer's driver and daemon. Merged by the maintainers in November 2026.",
       "details": "The keyboard uses the same protocol as a model OpenRazer already supported, so the change adds its device ID across the C kernel driver, the Python daemon, the udev rules and the device metadata: 84 lines across 7 files. Tested on Fedora with Polychromatic.",
-      "tech": ["C", "Python", "Linux"],
+      "tech": [
+        "C",
+        "Python",
+        "Linux"
+      ],
       "links": [
-        { "label": "Merged commit", "url": "https://github.com/openrazer/openrazer/commit/cd5c4243bfafb08df7e2d2963367c3c150626eac" }
+        {
+          "label": "Merged commit",
+          "url": "https://github.com/openrazer/openrazer/commit/cd5c4243bfafb08df7e2d2963367c3c150626eac"
+        }
       ]
     },
     {
@@ -27,10 +150,13 @@
       "title": "SpeedySheets",
       "group": "data-tools",
       "status": "in-progress",
-      "featured": true,
       "summary": "Desktop tool that automates repeat Excel reports from reusable mapping templates.",
       "details": "Started as a Python prototype. Now being rebuilt in C as a fast, self-contained program.",
-      "tech": ["C", "Python", "Excel"],
+      "tech": [
+        "C",
+        "Python",
+        "Excel"
+      ],
       "links": []
     },
     {
@@ -40,7 +166,11 @@
       "status": "in-progress",
       "summary": "Desktop app for curating CSV data row by row: fill empty cells or review every value, with guidance on screen.",
       "details": "Pick a unique ID and the columns to review, then step through records in empty-cells-only or all-data mode. Curated output is saved separately from the source file.",
-      "tech": ["Python", "Tkinter", "pandas"],
+      "tech": [
+        "Python",
+        "Tkinter",
+        "pandas"
+      ],
       "links": []
     },
     {
@@ -49,30 +179,53 @@
       "group": "ai-apps",
       "status": "in-progress",
       "statusLabel": "Alpha",
-      "featured": true,
       "summary": "Self-hosted, open-source life planner. An AI coach breaks goals into small steps and fits them into open time on your calendar.",
       "details": "Covers the areas people usually track in separate apps, like health, home, money and food, with every area optional. Currently in alpha as a ground-up 2.0 rebuild.",
-      "tech": ["Self-hosted", "OpenRouter"],
+      "tech": [
+        "Python",
+        "React",
+        "SQLite",
+        "LLM tools"
+      ],
       "links": []
     },
     {
-      "id": "guitar-arranger",
-      "title": "Solo Guitar Arranger",
+      "id": "arrange-the-music",
+      "title": "ArrangeTheMusic",
       "group": "ai-apps",
       "status": "in-progress",
-      "summary": "Web app that turns sheet music into solo-guitar arrangements using language models.",
-      "details": "Pricing tiers map to model choice, from low-cost open-weight models up to Claude. Being tested with a guitarist before launch.",
-      "tech": ["OpenRouter"],
+      "summary": "Web app that turns sheet music into playable solo-guitar arrangements with tablature.",
+      "details": "A language model proposes the arrangement and ordinary code checks it: range, stretches and playability. Being tested with a guitarist before launch.",
+      "tech": [
+        "Python",
+        "LLMs",
+        "MusicXML",
+        "Podman"
+      ],
       "links": []
     },
     {
-      "id": "retro-site",
-      "title": "Early-2000s style website",
+      "id": "all-in-arcade",
+      "title": "All-In Arcade",
       "group": "web",
-      "status": "in-progress",
-      "summary": "A site built in the style of early-2000s web design.",
-      "tech": [],
-      "links": []
+      "status": "live",
+      "statusLabel": "Live",
+      "image": "assets/projects/all-in-arcade.png",
+      "imageAlt": "Home page of All-In Arcade with the daily set and the game of the day",
+      "summary": "A free arcade with 78 original browser games, daily challenges, ranked leaderboards and party games.",
+      "details": "Plain JavaScript on one shared engine, no framework. Runs on Cloudflare Workers with accounts, cloud saves and online matches, in five languages. Playwright smoke tests run before each release.",
+      "tech": [
+        "JavaScript",
+        "Cloudflare Workers",
+        "SQLite",
+        "Playwright"
+      ],
+      "links": [
+        {
+          "label": "Play",
+          "url": "https://allinarcade.com"
+        }
+      ]
     }
   ]
 }

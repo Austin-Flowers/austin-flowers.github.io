@@ -1,5 +1,5 @@
 // Renders project tiles from data/projects.json.
-// - Overview page: tiles for projects marked "featured": true (up to 3)
+// - Overview page: tiles for projects marked "featured": true (up to 5; the first one is shown wide)
 // - Projects page: every project, with filter buttons by group
 // To add or change a project, edit data/projects.json; nothing here needs to change.
 
@@ -115,17 +115,21 @@
     groups.forEach(function (g) { titleOf[g.id] = g.title; });
 
     if (featuredEl) {
-      var featured = projects.filter(function (p) { return p.featured; }).slice(0, 3);
-      featured.forEach(function (p) { featuredEl.appendChild(renderTile(p, titleOf[p.group])); });
+      var featured = projects.filter(function (p) { return p.featured; }).slice(0, 5);
+      featured.forEach(function (p, i) {
+        var tile = renderTile(p, titleOf[p.group]);
+        if (i === 0) tile.classList.add("tile--wide");
+        featuredEl.appendChild(tile);
+      });
       if (!featured.length) featuredEl.parentNode.hidden = true;
     }
 
     if (tilesEl) {
-      // Order tiles by group order, keeping file order within a group
+      // Projects with a picture first, then by group, keeping file order within a group
       var order = {};
       groups.forEach(function (g, i) { order[g.id] = i; });
       var sorted = projects.slice().sort(function (a, b) {
-        return (order[a.group] || 0) - (order[b.group] || 0);
+        return (a.image ? 0 : 1) - (b.image ? 0 : 1) || (order[a.group] || 0) - (order[b.group] || 0);
       });
       var tiles = sorted.map(function (p) {
         var t = renderTile(p, titleOf[p.group]);
