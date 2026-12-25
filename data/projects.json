@@ -76,6 +76,29 @@
       ]
     },
     {
+      "id": "kafka-iceberg-chaos",
+      "title": "Streaming pipeline under fire",
+      "group": "data-engineering",
+      "featured": true,
+      "image": "assets/projects/kafka-iceberg-chaos.png",
+      "imageAlt": "Events over time in Kafka and in the Iceberg table, with 35 kills marked below. The table falls behind during restarts and ends with the same 29,848 events as Kafka.",
+      "summary": "Sends Wikipedia's live change stream through Kafka and Spark into Iceberg tables, then kills the parts at random. 451 kills lost nothing and repeated nothing.",
+      "details": "A checker that shares no code with the job compares every field with a recording. The usual shortcut, a producer that saves its position on a timer, lost 30% of the events, but only when Kafka was down at the same moment. The S3 bucket, Glue catalog and roles are declared in Terraform and run on an AWS emulator.",
+      "tech": [
+        "Kafka",
+        "Spark Structured Streaming",
+        "Apache Iceberg",
+        "Terraform",
+        "Python"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Austin-Flowers/kafka-iceberg-chaos"
+        }
+      ]
+    },
+    {
       "id": "sql-port-agent",
       "title": "SQL porting agent",
       "group": "ai-apps",
