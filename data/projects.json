@@ -126,6 +126,29 @@
       ]
     },
     {
+      "id": "fcc-rules-rag",
+      "title": "Questions about FCC rules",
+      "group": "ai-apps",
+      "featured": true,
+      "image": "assets/projects/fcc-rules-rag.png",
+      "imageAlt": "A question about telemarketing hours, a one-line answer, and the paragraph of the rule with the deciding words highlighted",
+      "summary": "Ask about US telecom rules in everyday words and get a short answer with the exact paragraph that says so. 51 of 64 test answers are right and name the right rule, against 4 for the same model from memory. All 13 questions the rules don't cover were declined.",
+      "details": "2.2 million words of federal regulations in Postgres with pgvector, and three small open models on one graphics card. The model never writes a citation: it copies the deciding words, and code checks that they are in the text and looks up the paragraph. Search and answers are measured apart, which showed that hybrid search made results worse and a reranker made them better.",
+      "tech": [
+        "RAG",
+        "pgvector",
+        "Postgres",
+        "Evals",
+        "Python"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/Austin-Flowers/fcc-rules-rag"
+        }
+      ]
+    },
+    {
       "id": "fcc-complaints-elt",
       "title": "FCC complaints pipeline",
       "group": "data-engineering",
